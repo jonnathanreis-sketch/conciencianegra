@@ -1,0 +1,771 @@
+/* =====================================================
+   CONFIGURAÇÕES GERAIS
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --preto: #0d0d0d;
+    --preto-2: #151515;
+    --marrom: #5b321e;
+    --marrom-claro: #8b542f;
+    --dourado: #d6a84f;
+    --dourado-claro: #f0cf7a;
+    --creme: #f5efe5;
+    --branco: #ffffff;
+    --cinza: #bdbdbd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--preto);
+    color: var(--branco);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* =====================================================
+   CABEÇALHO
+===================================================== */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 80px;
+
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(13, 13, 13, 0.92);
+
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(214, 168, 79, 0.2);
+
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    line-height: 1;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--branco);
+}
+
+.logo strong {
+    color: var(--dourado);
+}
+
+.menu {
+    display: flex;
+    gap: 28px;
+}
+
+.menu a {
+    position: relative;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #ddd;
+
+    transition: 0.3s;
+}
+
+.menu a::after {
+    content: '';
+
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--dourado);
+
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: var(--dourado);
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 140px 8% 80px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(139, 84, 47, 0.35),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            #0d0d0d 0%,
+            #24140d 50%,
+            #0d0d0d 100%
+        );
+}
+
+.hero::before {
+    content: '';
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    right: -180px;
+    top: 150px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(214, 168, 79, 0.2);
+
+    box-shadow:
+        0 0 0 40px rgba(214, 168, 79, 0.03),
+        0 0 0 80px rgba(214, 168, 79, 0.02);
+}
+
+.hero-content {
+    max-width: 750px;
+
+    position: relative;
+    z-index: 2;
+}
+
+.hero-subtitle {
+    color: var(--dourado);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(55px, 9vw, 110px);
+
+    line-height: 0.95;
+
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    color: var(--dourado-claro);
+
+    font-size: clamp(24px, 4vw, 42px);
+
+    font-weight: 500;
+
+    margin-bottom: 25px;
+}
+
+.hero p:not(.hero-subtitle) {
+    max-width: 620px;
+
+    color: #d0d0d0;
+
+    font-size: 17px;
+
+    margin-bottom: 35px;
+}
+
+
+/* =====================================================
+   BOTÕES
+===================================================== */
+
+.btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 28px;
+
+    border-radius: 4px;
+
+    background: var(--dourado);
+
+    color: var(--preto);
+
+    font-size: 14px;
+    font-weight: 800;
+
+    transition: 0.3s;
+
+    border: none;
+
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--dourado-claro);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 30px rgba(214, 168, 79, 0.2);
+}
+
+
+/* =====================================================
+   SEÇÕES
+===================================================== */
+
+.section {
+    padding: 110px 8%;
+}
+
+.section-title {
+    max-width: 850px;
+
+    margin-bottom: 65px;
+}
+
+.section-title span {
+    display: block;
+
+    color: var(--dourado);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(38px, 5vw, 65px);
+
+    line-height: 1.1;
+}
+
+
+/* =====================================================
+   ENEDINA
+===================================================== */
+
+.enedina {
+    background: var(--creme);
+
+    color: var(--preto);
+}
+
+.enedina-content {
+    display: grid;
+
+    grid-template-columns: 0.8fr 1.2fr;
+
+    gap: 80px;
+
+    align-items: center;
+}
+
+.enedina-image {
+    min-height: 500px;
+
+    display: flex;
+}
+
+.image-placeholder {
+    width: 100%;
+    min-height: 500px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2b1a12,
+            #7a4a2a
+        );
+
+    color: var(--dourado-claro);
+
+    font-size: 14px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    border-radius: 4px;
+
+    box-shadow:
+        20px 20px 0 var(--dourado);
+}
+
+.enedina-text p {
+    color: #444;
+
+    font-size: 17px;
+
+    margin-bottom: 22px;
+}
+
+.enedina-text .btn {
+    margin-top: 15px;
+}
+
+
+/* =====================================================
+   LINHA DO TEMPO
+===================================================== */
+
+.timeline-section {
+    background: var(--preto-2);
+}
+
+.timeline {
+    max-width: 950px;
+
+    margin: auto;
+
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 0;
+    bottom: 0;
+
+    width: 2px;
+
+    background: var(--dourado);
+
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    width: 50%;
+
+    padding: 20px 45px;
+
+    position: relative;
+}
+
+.timeline-item:nth-child(even) {
+    margin-left: 50%;
+}
+
+.timeline-year {
+    color: var(--dourado);
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 7px;
+}
+
+.timeline-content {
+    background: #202020;
+
+    padding: 25px;
+
+    border: 1px solid rgba(214, 168, 79, 0.15);
+
+    border-radius: 5px;
+
+    transition: 0.3s;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--dourado);
+}
+
+.timeline-content h3 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 25px;
+
+    margin-bottom: 8px;
+}
+
+.timeline-content p {
+    color: var(--cinza);
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.obras {
+    background: #111;
+}
+
+.cards {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.card {
+    background: #1c1c1c;
+
+    border: 1px solid rgba(214, 168, 79, 0.15);
+
+    border-radius: 5px;
+
+    overflow: hidden;
+
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+
+    border-color: var(--dourado);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.card-image {
+    height: 220px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #382116,
+            #70472b
+        );
+
+    color: var(--dourado-claro);
+
+    font-size: 18px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+.card-content {
+    padding: 28px;
+}
+
+.card-content h3 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 25px;
+
+    margin-bottom: 12px;
+}
+
+.card-content p {
+    color: var(--cinza);
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   CONSCIÊNCIA NEGRA
+===================================================== */
+
+.conscience {
+    background:
+        linear-gradient(
+            135deg,
+            #24140d,
+            #0d0d0d
+        );
+}
+
+.conscience-content {
+    max-width: 850px;
+}
+
+.conscience-content p {
+    color: #ddd;
+
+    font-size: 18px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =====================================================
+   PERSONALIDADES
+===================================================== */
+
+.personalities {
+    background: var(--creme);
+
+    color: var(--preto);
+}
+
+.personalities .card {
+    background: #fff;
+
+    border-color: rgba(91, 50, 30, 0.15);
+}
+
+.personalities .card-content p {
+    color: #555;
+}
+
+
+/* =====================================================
+   QUIZ
+===================================================== */
+
+.quiz {
+    background: var(--preto-2);
+
+    text-align: center;
+}
+
+.quiz .section-title {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.quiz-box {
+    max-width: 700px;
+
+    margin: auto;
+
+    padding: 50px 40px;
+
+    background: #202020;
+
+    border: 1px solid rgba(214, 168, 79, 0.2);
+
+    border-radius: 6px;
+}
+
+.quiz-box h3 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 32px;
+
+    margin-bottom: 15px;
+}
+
+.quiz-box p {
+    color: var(--cinza);
+
+    margin-bottom: 30px;
+}
+
+
+/* =====================================================
+   RODAPÉ
+===================================================== */
+
+.footer {
+    padding: 60px 8% 30px;
+
+    background: #080808;
+
+    border-top: 1px solid rgba(214, 168, 79, 0.2);
+
+    text-align: center;
+}
+
+.footer h2 {
+    font-family: 'Playfair Display', serif;
+
+    color: var(--dourado);
+
+    font-size: 32px;
+
+    margin-bottom: 10px;
+}
+
+.footer p {
+    color: var(--cinza);
+
+    font-size: 14px;
+}
+
+.footer .copyright {
+    margin-top: 30px;
+
+    color: #666;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .menu {
+        gap: 15px;
+    }
+
+    .menu a {
+        font-size: 11px;
+    }
+
+    .enedina-content {
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .header {
+        height: auto;
+
+        padding: 18px 6%;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .menu {
+        width: 100%;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 180px 6% 80px;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .section {
+        padding: 80px 6%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline::before {
+        left: 10px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(even) {
+        width: 100%;
+
+        margin-left: 0;
+
+        padding-left: 40px;
+
+        padding-right: 0;
+    }
+
+    .image-placeholder {
+        min-height: 350px;
+    }
+}
+
+
+@media (max-width: 450px) {
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    .section-title h2 {
+        font-size: 38px;
+    }
+
+    .quiz-box {
+        padding: 35px 20px;
+    }
+
+}
